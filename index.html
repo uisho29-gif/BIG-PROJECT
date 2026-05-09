@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UCHAT PLATFORM</title>
+</head>
+
+<body>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .chat-container {
+      width: 350px;
+      height: 500px;
+      backdrop-filter: blur(15px);
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 15px;
+      text-align: center;
+      color: #fff;
+      font-weight: bold;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .message {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+      max-width: 70%;
+      color: #fff;
+      word-wrap: break-word;
+      /* Ensure long words don't overflow */
+    }
+
+    .user {
+      background: rgba(0, 150, 255, 0.6);
+      margin-left: auto;
+    }
+
+    .bot {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .timestamp {
+      font-size: 10px;
+      opacity: 0.7;
+      margin-top: 5px;
+    }
+
+    .input-box {
+      display: flex;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #fff;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      background: rgba(0, 150, 255, 0.7);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: rgba(0, 150, 255, 1);
+    }
+  </style>
+  </head>
+
+  <body>
+
+    <div class="chat-container">
+      <div class="header">UCHAT </div>
+      <div class="messages" id="messages"></div>
+      <div class="input-box">
+        <input type="text" id="input" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <script>
+      const messages = document.getElementById("messages");
+
+      const apikey = 'AIzaSyBlcj3aQv01UI9TJAHBKP5_4iWEAy3esdA';
+
+      function getTime() {
+        const now = new Date();
+        return now.getHours() + ":" + now.getMinutes().toString().padStart(2, '0');
+      }
+
+      function addMessage(text, sender) {
+        const msg = document.createElement("div");
+        msg.classList.add("message", sender);
+
+        
+        msg.innerHTML = `
+        ${text}
+        <div class="timestamp">${getTime()}</div>
+      `;
+
+        messages.appendChild(msg);
+        messages.scrollTop = messages.scrollHeight; // Auto-scroll to bottom
+      }
+
+      async function botReply(userText) {
+        try {
+
+          const res = await fetch() {
+            method: "POST",
+            headers: {
+              "Content-Type": application/json
+        }},
+      body: JSONstringify({
+        contents: [{
+          parts: [{ text: userText }]
+        }]
+      })
+        ;
+
+
+      const data = await res.json();
+
+
+      const botResponse = data.candidates[0].content.parts[0].text;
+      addMessage(botResponse, "bot");
+
+      }
+    }
+      function sendMessage() {
+        const input = document.getElementById("input");
+        const text = input.value.trim();
+        if (!text) return;
+
+        addMessage(text, "user");
+        botReply(text)
+
+        input.value = ""
+      }
+
+      document.getElementById("input").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") sendMessage();
+      });
+
+      addMessage("Welcome to UCHAT 🤖", "bot");
+    </script>
+  </body>
+
+</html>
+</body>
+
+</html>

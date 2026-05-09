@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - UCHAT Platform</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+/* Background */
+
+body{
+background:#050510;
+color:white;
+overflow-x:hidden;
+}
+
+/* Neon animated background */
+
+body::before{
+content:"";
+position:fixed;
+width:600px;
+height:600px;
+background:#00ffff33;
+filter:blur(120px);
+top:-200px;
+left:-200px;
+animation:moveGlow 10s infinite alternate;
+}
+
+@keyframes moveGlow{
+0%{transform:translate(0,0);}
+100%{transform:translate(200px,150px);}
+}
+
+/* Container */
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:80px 20px;
+text-align:center;
+}
+
+/* Title */
+
+.title{
+font-size:50px;
+color:#00ffff;
+text-shadow:
+0 0 5px #00ffff,
+0 0 15px #00ffff,
+0 0 30px #00ffff;
+margin-bottom:20px;
+}
+
+/* Typing text */
+
+#typing{
+max-width:700px;
+margin:auto;
+line-height:1.7;
+opacity:0.85;
+font-size:18px;
+}
+
+/* Cards */
+
+.cards{
+margin-top:50px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.card{
+padding:25px;
+border-radius:15px;
+background:rgba(255,255,255,0.03);
+border:1px solid #00ffff33;
+transition:0.35s;
+cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:
+0 0 10px #00ffff,
+0 0 30px #00ffff;
+}
+
+.card h3{
+color:#00ffff;
+margin-bottom:10px;
+}
+
+.card p{
+opacity:0.8;
+font-size:15px;
+}
+
+/* Button */
+
+button{
+margin-top:40px;
+padding:14px 35px;
+font-size:16px;
+border-radius:40px;
+border:2px solid #00ffff;
+background:transparent;
+color:#00ffff;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#00ffff;
+color:#000;
+box-shadow:
+0 0 15px #00ffff,
+0 0 40px #00ffff;
+}
+
+/* Responsive */
+
+@media (max-width:900px){
+
+.cards{
+grid-template-columns:repeat(2,1fr);
+}
+
+.title{
+font-size:40px;
+}
+
+}
+
+@media (max-width:600px){
+
+.cards{
+grid-template-columns:1fr;
+}
+
+.title{
+font-size:32px;
+}
+
+#typing{
+font-size:16px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="title">About Our chating Platform</h1>
+
+<p id="typing"></p>
+
+<div class="cards">
+
+<div class="card">
+<h3> chatting Community</h3>
+<p>We bring people together from around the world to connect and now 
+    ourselves more .</p>
+</div>
+
+<div class="card">
+<h3>contact</h3>
+<p>Secure and fast conversation with people around the world 
+    UCHAT.</p>
+</div>
+
+<div class="card">
+<h3>🚀 Innovation</h3>
+<p>Modern technology powering next-generation chatting platforms.</p>
+</div>
+
+</div>
+
+ <a href="index.html"><button onclick="learnMore()">CHAT</button></a>
+
+</div>
+
+<script>
+
+
+
+const text = "Our chatting platform helps to connect to people around the world all in one place one server endless chat these is to represent our future Modern technology powering next-generation chatting platforms. development here on UCHAT so chat and express yourselves to the fullest have a good day .";
+
+let i = 0;
+
+function typingEffect(){
+if(i < text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typingEffect,35);
+}
+}
+
+typingEffect();
+
+
+
+function learnMore(){
+alert("Welcome ! More exciting features are coming soon 🚀");
+}
+
+</script>
+
+</body>
+</html>
